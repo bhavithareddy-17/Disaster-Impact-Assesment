@@ -1,0 +1,37 @@
+# --- Core deep learning ---
+torch>=2.1.0
+torchvision>=0.16.0
+
+# --- Computer vision / image handling ---
+opencv-python-headless>=4.9.0
+Pillow>=10.0.0
+albumentations>=1.4.0        # data augmentation, used in Phase 2
+
+# --- Data processing ---
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0          # train/val/test split utilities, metrics
+
+# --- Geometry / labels (xBD polygons are stored as GeoJSON) ---
+shapely>=2.0.0
+
+# --- Visualization ---
+matplotlib>=3.8.0
+plotly>=5.18.0
+
+# --- Web application ---
+streamlit>=1.32.0
+
+# --- Config / environment ---
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# --- Generative AI report (Phase 9) ---
+anthropic>=0.25.0
+
+# --- Testing ---
+pytest>=8.0.0
+
+# --- Optional: only add if the xBD image metadata gives usable coordinates ---
+# geopandas>=0.14.0
+# folium>=0.16.0

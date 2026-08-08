@@ -1,0 +1,44 @@
+# --- Secrets ---
+.env
+*.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+venv/
+.venv/
+env/
+
+# --- Data (never commit raw satellite imagery or the full xBD dataset) ---
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# small curated example images are fine to keep for the README/demo:
+!data/sample/**
+
+# --- Model checkpoints (large binary files, not source) ---
+models/*.pt
+models/*.pth
+models/*.onnx
+!models/.gitkeep
+
+# --- Notebook checkpoints ---
+.ipynb_checkpoints/
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+
+# --- Docker ---
+*.log

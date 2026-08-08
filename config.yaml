@@ -1,0 +1,47 @@
+# ============================================================
+# Central configuration for the disaster damage assessment project.
+# Every script in src/ reads paths and constants from here instead
+# of hard-coding them, so changing a path means editing one file.
+# ============================================================
+
+paths:
+  raw_data: "data/raw"          # untouched xBD download goes here (not committed)
+  processed_data: "data/processed"  # tiled/preprocessed images + masks
+  sample_data: "data/sample"    # small demo set committed to the repo
+  models_dir: "models"
+  logs_dir: "logs"
+
+# Damage classes exactly as defined by the xBD label schema.
+# Do not change these without checking the dataset documentation —
+# these are the labels the model will actually be trained against.
+damage_classes:
+  0: "background"      # not a building
+  1: "no-damage"
+  2: "minor-damage"
+  3: "major-damage"
+  4: "destroyed"
+
+image:
+  tile_size: 1024        # native xBD chip size
+  train_crop_size: 512   # size we actually train on (memory constraint)
+
+split:
+  # Split by disaster EVENT, not by random image shuffling, so that
+  # no image from the same disaster appears in more than one split.
+  # (Filled in with real event names once the dataset is downloaded.)
+  train_events: []
+  val_events: []
+  test_events: []
+
+training:
+  batch_size: 8
+  epochs: 30
+  learning_rate: 0.0001
+  optimizer: "adam"
+  seed: 42
+
+# Filled in once we choose which events to actually train on, given
+# local compute constraints (full xBD is ~30GB).
+subset:
+  use_full_dataset: false
+  selected_disasters: []   # e.g. ["hurricane-harvey", "socal-fire"]
