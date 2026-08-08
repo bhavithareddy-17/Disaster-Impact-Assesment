@@ -47,3 +47,4 @@ disaster-damage-assessment/
 
 More sections (methodology, results, screenshots, deployment) get added as
 each phase actually produces something real to document.
+"# Disaster-Impact-Assesment" 
